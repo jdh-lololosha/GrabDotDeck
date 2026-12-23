@@ -151,9 +151,25 @@
     customWords: []
   };
 
+  // Built-in profanity ("мат") — Russian vulgar roots/forms
+  const MAT_WORDS = [
+    "хуй", "хуе", "хуя", "пизд", "еб", "ебат", "ебан", "бля", "бляд",
+    "муда", "мудо", "говн",
+  ];
+
+  // Twitch ToS stopwords (prefix / suffix / root forms)
+  const TOS_PATTERNS = [
+    "пидор/", "пидарас/", "пидрила",
+    "дворд: даун",
+    "куколд",
+    "ниггер/негр/nigger",
+    "девственник/инцел",
+    "хохол/чурка/хач"
+  ];
+
   let baseDicts = {
-    profanity: { words: [], matchMode: "word", regex: null },
-    tos: { words: [], matchMode: "word", regex: null }
+    profanity: { words: [...MAT_WORDS], matchMode: "word", regex: null },
+    tos: { words: [...TOS_PATTERNS], matchMode: "word", regex: null }
   };
 
   let remoteDictEntries = [];
@@ -230,7 +246,7 @@
       const mode = matchMode === "substring" ? "substring" : "word";
       for (const w of words || []) {
         if (typeof w === "string" && w.trim()) {
-          buckets[cat][mode].add(w.trim());
+          buckets[cat][mode].add(w.trim().replace(/[\u0401\u0451]/g, "\u0435"));
         }
       }
     };
@@ -246,7 +262,7 @@
 
     for (const w of config.customWords || []) {
       if (typeof w === "string" && w.trim()) {
-        buckets.custom.add(w.trim());
+        buckets.custom.add(w.trim().replace(/[\u0401\u0451]/g, "\u0435"));
       }
     }
 
@@ -568,7 +584,7 @@
 
   function collectMatches(text) {
     const rawRanges = [];
-    textBufferForMatch = text;
+    textBufferForMatch = String(text).replace(/[Ёё]/g, "е");
 
     if (config.profanity) {
       collectMatchesFromRegex(rawRanges, dicts.profanity.wordRegex, true, false);
