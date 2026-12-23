@@ -146,6 +146,7 @@ try {
         exit 0
     }
 
+    # Safety check: remove only a real GrabDotDeck install (marker is mandatory).
     $item = Get-Item -LiteralPath $InstallDir -Force
     $isReparse = (($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0)
     if ($isReparse) {

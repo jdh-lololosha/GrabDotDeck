@@ -1,3 +1,6 @@
+Вот обновлённый `README.md` — версия поднята до `v0.7.2`, однострочная команда установки сохранена:
+
+```markdown
 # GrabDotDeck
 
 Unofficial community theming tool for `grabdot.app` — client-side customization & safe plugins, not affiliated with the `grabdot.app` authors.
@@ -10,6 +13,8 @@ Unofficial community theming tool for `grabdot.app` — client-side customizatio
 iwr -useb https://github.com/jdh-lololosha/GrabDotDeck/releases/latest/download/install.ps1 | iex
 ```
 
+Then load the unpacked extension manually: `chrome://extensions` (or `edge://extensions`) → Developer mode → Load unpacked → `%LOCALAPPDATA%\GrabDotDeck`. For Firefox use `.\install.ps1 -Browser firefox`.
+
 ### Desktop client (`grab.exe`, Spicetify-style)
 
 1. `.\install.ps1` — install the CLI.
@@ -18,11 +23,9 @@ iwr -useb https://github.com/jdh-lololosha/GrabDotDeck/releases/latest/download/
 
 Close `grab.exe` (including tray) before `apply`/`restore`. Only CSS/UI/local settings are injected; no Grab+ bypass, no Electron isolation changes.
 
-Browser extension (optional): load unpacked at `chrome://extensions` (or `edge://extensions`) → Developer mode → Load unpacked → `%LOCALAPPDATA%\GrabDotDeck`; for Firefox use `.\install.ps1 -Browser firefox`.
-
 ### Without CLI
 
-Download `grabdotdeck-v0.7.1.zip` (Chrome MV3) or `grabdotdeck-firefox-v0.7.1.zip` (Firefox Desktop/Android 128+) from [Releases](https://github.com/jdh-lololosha/GrabDotDeck/releases/tag/v0.7.1), unpack, and load unpacked in the browser.
+Download `grabdotdeck-v0.7.2.zip` (Chrome MV3) or `grabdotdeck-firefox-v0.7.2.zip` (Firefox Desktop/Android 128+) from [Releases](https://github.com/jdh-lololosha/GrabDotDeck/releases/tag/v0.7.2), unpack, and load unpacked in the browser.
 
 ## Features & limits
 

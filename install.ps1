@@ -188,9 +188,11 @@ function Get-ExpectedSha256FromFile {
         if (-not $trimmed -or $trimmed.StartsWith("#")) {
             continue
         }
+        # Supports standard "HASH  filename" and "HASH *filename" formats
         if ($trimmed -match '^([0-9a-fA-F]{64})\s+\*?(.+)$') {
             $hash = $Matches[1].ToLowerInvariant()
             $file = $Matches[2].Trim()
+            # Match either exact path or basename
             if ($file -eq $AssetFileName -or (Split-Path -Leaf $file) -eq $AssetFileName) {
                 return $hash
             }
@@ -425,6 +427,7 @@ switch ($cmd) {
     [System.IO.File]::WriteAllText((Join-Path $binDir "grabdotdeck.ps1"), $wrapperPs1.Replace("`r`n", "`n").Replace("`n", "`r`n"), $utf8Bom)
     [System.IO.File]::WriteAllText((Join-Path $binDir "grabdotdeck.cmd"), $wrapperCmd, $utf8NoBom)
 
+    # Copy self into install root so `grabdotdeck --update` can run without remote eval
     if ($SelfScriptPath -and (Test-Path -LiteralPath $SelfScriptPath)) {
         $destSelf = Join-Path $InstallRoot "install.ps1"
         if (-not $SelfScriptPath.Equals($destSelf, [System.StringComparison]::OrdinalIgnoreCase)) {
@@ -441,6 +444,7 @@ try {
         Write-Info (Get-Text "DryRunBadge") "Yellow"
     }
 
+    # Resolve target install directory
     if (-not $InstallDir) {
         if (-not $env:LOCALAPPDATA) {
             throw (Get-Text "InstallDirEmpty")
@@ -450,6 +454,7 @@ try {
         $InstallDir = [System.IO.Path]::GetFullPath($InstallDir)
     }
 
+    # Validate repo & version inputs strictly
     if (-not ($Repo -match '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$')) {
         throw ((Get-Text "InvalidRepo") -f $Repo)
     }
@@ -457,6 +462,7 @@ try {
         throw ((Get-Text "InvalidVersion") -f $Version)
     }
 
+    # --- [1/4] Environment checks ---
     Write-Step (Get-Text "Step1")
     $psVer = $PSVersionTable.PSVersion
     if ($psVer.Major -lt 5 -or ($psVer.Major -eq 5 -and $psVer.Minor -lt 1)) {
@@ -464,6 +470,7 @@ try {
     }
     Write-Info ((Get-Text "PsVersionOk") -f $psVer.ToString()) "DarkGray"
 
+    # Warn if running elevated (no UAC / admin needed)
     try {
         $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
         $principal = New-Object Security.Principal.WindowsPrincipal($identity)
@@ -473,6 +480,7 @@ try {
     } catch {
     }
 
+    # Check for conflicting running GrabDotDeck processes
     $running = Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -match '^grabdotdeck' }
     if ($running) {
         $names = ($running | Select-Object -ExpandProperty ProcessName -Unique) -join ", "
@@ -484,10 +492,11 @@ try {
     }
 
     $apiHeaders = @{
-        "User-Agent" = "GrabDotDeck-Installer/0.7.2"
+        "User-Agent" = "GrabDotDeck-Installer/0.7.1"
         "Accept"     = "application/vnd.github+json"
     }
 
+    # --- [2/4] Resolve GitHub Release ---
     $releaseLabel = if ($Version) { "$Repo@$Version" } else { "$Repo@latest" }
     Write-Step ((Get-Text "Step2") -f $releaseLabel)
 
@@ -565,6 +574,7 @@ try {
         }
     }
 
+    # --- [3/4] Download & Verify SHA-256 ---
     Write-Step (Get-Text "Step3")
 
     $tempDir = Join-Path $env:TEMP ("grabdotdeck-install-" + [Guid]::NewGuid().ToString("N"))
@@ -599,6 +609,7 @@ try {
         Write-Info ((Get-Text "HashOk") -f $actualHash) "Green"
     }
 
+    # --- [4/4] Install to user folder & configure PATH ---
     Write-Step ((Get-Text "Step4") -f $InstallDir)
     $binDir = Join-Path $InstallDir "bin"
     $configDir = Join-Path $InstallDir "config"
