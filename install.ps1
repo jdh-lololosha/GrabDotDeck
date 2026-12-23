@@ -287,13 +287,13 @@ $repo = if ($meta -and $meta.repo) { [string]$meta.repo } else { "jdh-lololosha/
 switch ($cmd) {
     { $_ -in @("--version", "-v", "version") } {
         Write-Host "GrabDotDeck CLI $ver"
-        exit 0
+return
     }
     { $_ -in @("--status", "status") } {
         if ($lang -eq "ru") {
-            Write-Host "GrabDotDeck: CAB0=>2;5=" -ForegroundColor Green
+            Write-Host "GrabDotDeck: Installed" -ForegroundColor Green
             Write-Host "5@A8O: $ver"
-            Write-Host " 5?>78B>@89: $repo"
+            Write-Host "Repository: $repo"
             Write-Host "0?:0 CAB0=>2:8: $InstallRoot"
             Write-Host "0?:0 =0AB@>5:: $ConfigDir"
         } else {
@@ -303,7 +303,7 @@ switch ($cmd) {
             Write-Host "Install directory: $InstallRoot"
             Write-Host "Config directory: $ConfigDir"
         }
-        exit 0
+return
     }
     { $_ -in @("--update", "update") } {
         if ($repo -eq "OWNER/REPO") {
@@ -374,7 +374,7 @@ switch ($cmd) {
             Write-Host "  grabdotdeck restore        Restore original grab client"
             Write-Host "  grabdotdeck status         Show desktop inject status"
         }
-        exit 0
+return
     }
 }
 '@
@@ -625,7 +625,7 @@ try {
     Write-Info (Get-Text "DoneHint4")
     Write-Info ((Get-Text "DoneHintBrowser") -f $InstallDir)
     Write-Info ""
-    exit 0
+return
 } catch {
     Write-Host ""
     Write-Host ((Get-Text "ErrorPrefix") + $_.Exception.Message) -ForegroundColor Red
