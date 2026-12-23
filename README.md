@@ -1,6 +1,3 @@
-Вот обновлённый `README.md` — версия поднята до `v0.7.2`, однострочная команда установки сохранена:
-
-```markdown
 # GrabDotDeck
 
 Unofficial community theming tool for `grabdot.app` — client-side customization & safe plugins, not affiliated with the `grabdot.app` authors.
