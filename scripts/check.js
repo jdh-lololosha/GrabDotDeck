@@ -283,6 +283,29 @@ for (const rel of psFiles) {
   assert.strictEqual(JSON.stringify(getKeys(ruMatch[1])), JSON.stringify(getKeys(enMatch[1])), `${rel}: RU/EN key mismatch`);
 }
 
+// 5b. Desktop injector (Spicetify-style): BOM/CRLF, safety, and CLI wiring
+const patcherPs1 = path.join(root, "desktop-patcher", "patch.ps1");
+const patcherRaw = fs.readFileSync(patcherPs1);
+assert(patcherRaw[0] === 0xef && patcherRaw[1] === 0xbb && patcherRaw[2] === 0xbf, "desktop-patcher/patch.ps1: missing UTF-8 BOM");
+const patcherText = patcherRaw.slice(3).toString("utf8");
+assert(!patcherText.replace(/\r\n/g, "").includes("\n"), "desktop-patcher/patch.ps1: non-CRLF line ending found");
+const patcherForbidden = forbiddenPs.filter(([, label]) => label !== "grab.exe reference" && label !== "app.asar reference");
+for (const [re, label] of patcherForbidden) {
+  assert(!re.test(patcherText), `desktop-patcher/patch.ps1: forbidden ${label}`);
+}
+const loaderCode = fs.readFileSync(path.join(root, "desktop-patcher", "loader.js"), "utf8");
+for (const token of ["grabdotdeck-loader.json", "_app.asar", "web-contents-created", "insertCSS", "executeJavaScript", "GRABDOTDECK_DIR"]) {
+  assert(loaderCode.includes(token), `desktop-patcher/loader.js missing expected token: ${token}`);
+}
+assert(
+  !/contextIsolation\s*:\s*false|nodeIntegration\s*:\s*true|sandbox\s*:\s*false/.test(loaderCode),
+  "desktop-patcher/loader.js must not weaken Electron isolation"
+);
+const wrapperCode = fs.readFileSync(path.join(root, "install.ps1"), "utf8");
+for (const token of ["desktop-patcher\\patch.ps1", '"apply", "restore", "status"']) {
+  assert(wrapperCode.includes(token), `install.ps1 CLI wrapper missing expected token: ${token}`);
+}
+
 // 6. GitHub Actions release workflow sanity check
 const wfPath = path.join(root, ".github", "workflows", "release.yml");
 const wf = fs.readFileSync(wfPath, "utf8");

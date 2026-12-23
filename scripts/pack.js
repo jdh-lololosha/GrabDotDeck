@@ -17,7 +17,7 @@ if (!/^v[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9]+)*$/.test(rawTag)) {
 
 const ARCHIVE_NAME = `grabdotdeck-${rawTag}.zip`;
 const INCLUDE_FILES = ["install.ps1", "uninstall.ps1", "README.md", "LICENSE"];
-const INCLUDE_DIRS = ["grabdotdeck", "github-marketplace-template"];
+const INCLUDE_DIRS = ["grabdotdeck", "desktop-patcher", "github-marketplace-template"];
 const MANIFEST_NAME = "files-manifest.json";
 
 // Standard CRC-32 table for ZIP headers (zero external dependencies).

@@ -14,7 +14,15 @@ Get-Content .\SHA256SUMS.txt
 .\install.ps1
 ```
 
-Then load the unpacked extension manually: `chrome://extensions` (or `edge://extensions`) → Developer mode → Load unpacked → `%LOCALAPPDATA%\GrabDotDeck`. For Firefox use `.\install.ps1 -Browser firefox`.
+### Desktop client (`grab.exe`, Spicetify-style)
+
+1. `.\install.ps1` — install the CLI.
+2. `grabdotdeck apply` — inject styles, Market UI and safe local plugins into `grab-desktop` (original `app.asar` kept as `_app.asar`).
+3. `grabdotdeck restore` — restore the original client (`grabdotdeck status` shows current state).
+
+Close `grab.exe` (including tray) before `apply`/`restore`. Only CSS/UI/local settings are injected; no Grab+ bypass, no Electron isolation changes.
+
+Browser extension (optional): load unpacked at `chrome://extensions` (or `edge://extensions`) → Developer mode → Load unpacked → `%LOCALAPPDATA%\GrabDotDeck`; for Firefox use `.\install.ps1 -Browser firefox`.
 
 ### Without CLI
 

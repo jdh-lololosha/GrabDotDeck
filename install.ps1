@@ -384,6 +384,15 @@ switch ($cmd) {
         }
         exit $LASTEXITCODE
     }
+    { $_ -in @("apply", "restore", "status") } {
+        $patcher = Join-Path $InstallRoot "desktop-patcher\patch.ps1"
+        if (-not (Test-Path -LiteralPath $patcher)) {
+            Write-Host "Desktop patcher not found: $patcher" -ForegroundColor Red
+            exit 1
+        }
+        & $patcher -Action $cmd
+        exit $LASTEXITCODE
+    }
     default {
         if ($lang -eq "ru") {
             Write-Host "GrabDotDeck CLI $ver" -ForegroundColor Cyan
@@ -392,6 +401,9 @@ switch ($cmd) {
             Write-Host "  grabdotdeck --status       Состояние установки и путь к настройкам"
             Write-Host "  grabdotdeck --update       Проверить и установить обновление"
             Write-Host "  grabdotdeck --uninstall    Удалить GrabDotDeck (можно добавить --keep-config)"
+            Write-Host "  grabdotdeck apply          Применить инжект к десктопному grab"
+            Write-Host "  grabdotdeck restore        Откатить инжект к оригинальному клиенту"
+            Write-Host "  grabdotdeck status         Состояние инжекта клиента grab"
         } else {
             Write-Host "GrabDotDeck CLI $ver" -ForegroundColor Cyan
             Write-Host "Usage:"
@@ -399,6 +411,9 @@ switch ($cmd) {
             Write-Host "  grabdotdeck --status       Show install status and config path"
             Write-Host "  grabdotdeck --update       Check and install updates"
             Write-Host "  grabdotdeck --uninstall    Uninstall GrabDotDeck (optional --keep-config)"
+            Write-Host "  grabdotdeck apply          Apply desktop inject to grab"
+            Write-Host "  grabdotdeck restore        Restore original grab client"
+            Write-Host "  grabdotdeck status         Show desktop inject status"
         }
         exit 0
     }
