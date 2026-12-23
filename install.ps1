@@ -88,7 +88,7 @@ function Get-Text {
         DoneHint4         = "  grabdotdeck --uninstall   Удалить GrabDotDeck (добавьте -KeepConfig, чтобы сохранить настройки)"
         DoneHintBrowser   = "  Загрузка в браузер: chrome://extensions (или edge://extensions) -> Developer mode -> Load unpacked -> {0}"
         ConfigKept        = "Пользовательские настройки сохранены: {0}"
-        ErrorPrefix       = "Ошибка: "
+        ErrorPrefix       = "Ошибка:"
     }
     $en = @{
         BannerTitle       = "GrabDotDeck CLI Installer (user-scope, no administrator rights required)"
@@ -134,7 +134,7 @@ function Get-Text {
         DoneHint4         = "  grabdotdeck --uninstall   Uninstall GrabDotDeck (add -KeepConfig to keep settings)"
         DoneHintBrowser   = "  Load in browser: chrome://extensions (or edge://extensions) -> Developer mode -> Load unpacked -> {0}"
         ConfigKept        = "User settings preserved: {0}"
-        ErrorPrefix       = "Error: "
+        ErrorPrefix       = "Error:"
     }
     if ($Lang -eq "ru") {
         return $ru[$Key]

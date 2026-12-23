@@ -49,7 +49,7 @@ function Get-Text {
         DryRunPath     = "План: удалить {0} из пользовательского PATH."
         RefusingSymlink= "Отказ удаления: '{0}' является ссылкой (symlink/junction). Удалите её вручную."
         Done           = "GrabDotDeck успешно удалён."
-        ErrorPrefix    = "Ошибка: "
+        ErrorPrefix    = "Ошибка:"
     }
     $en = @{
         Title          = "GrabDotDeck CLI — Uninstall"
@@ -69,7 +69,7 @@ function Get-Text {
         DryRunPath     = "Plan: remove {0} from User PATH."
         RefusingSymlink= "Refusing to delete: '{0}' is a symlink/junction. Remove it manually."
         Done           = "GrabDotDeck has been uninstalled."
-        ErrorPrefix    = "Error: "
+        ErrorPrefix    = "Error:"
     }
     if ($Lang -eq "ru") {
         return $ru[$Key]
