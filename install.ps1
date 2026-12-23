@@ -4,7 +4,7 @@
     [ValidateSet("chrome", "firefox")]
     [string]$Browser = "chrome",
     [ValidateSet("", "ru", "en")]
-    [string]$Lang = "",
+    [string]$Lang = ""
     [string]$InstallDir = "",
     [switch]$NoPath,
     [switch]$Force,
