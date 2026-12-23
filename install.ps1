@@ -1,4 +1,4 @@
-﻿param(
+param(
     [string]$Repo = "jdh-lololosha/GrabDotDeck",
     [string]$Version = "",
     [ValidateSet("chrome", "firefox")]
