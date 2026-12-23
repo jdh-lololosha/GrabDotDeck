@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "GrabDotDeck",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Неофициальное открытое расширение кастомизации и безопасных клиентских плагинов для grabdot.app (Unofficial community theming tool for grabdot.app; CSS-only Market, Respect Guard).",
   "permissions": [
     "storage"

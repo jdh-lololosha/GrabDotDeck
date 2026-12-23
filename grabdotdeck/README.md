@@ -1,4 +1,4 @@
-# GrabDotDeck Core (`v0.7.0`)
+# GrabDotDeck Core (`v0.7.1`)
 
 Неофициальное расширение (Chrome Manifest V3 и Firefox Desktop/Android 128.0+ через общий слой `GrabDotDeckWebExt`, чистый JS/CSS/HTML без сборщиков) и набор общих модулей кастомизации в духе Spicetify для `https://grabdot.app`.
 
@@ -13,7 +13,7 @@
 
 ```text
 grabdotdeck/
-├── manifest.json             # Манифест Manifest V3 (v0.7.0)
+├── manifest.json             # Манифест Manifest V3 (v0.7.1)
 ├── background.js             # Background proxy для безопасных превью каталога
 ├── popup.html / .css / .js   # Popup-меню расширения
 ├── content.css / content.js  # Контроллер контента для браузерной версии
@@ -43,12 +43,12 @@ grabdotdeck/
     └── icon128.png
 ```
 
-## Актуальные возможности v0.7.0
+## Актуальные возможности v0.7.1
 
 - **Чистый старт:** 0 активных/предустановленных тем, плагинов и сниппетов; в `themes/presets.js` только один нейтральный пресет `default` ("По умолчанию (grab.)").
 - **`Lyrics Safety`** — опциональная карточка `Built-in • Safe` в Маркете (выключена по умолчанию).
 - **CSS-only удалённый каталог:** декларативные настройки `settingsSchema` (`--grabdotdeck-*`) и удалённые словари `dictionaries[]` (`ru-twitch-safe.json`) в формате `github-marketplace-template/marketplace.json`.
-- **Chrome MV3 + Firefox Desktop/Android:** `strict_min_version: "128.0"` для `gecko` и `gecko_android`; совместимость обеспечивает `GrabDotDeckWebExt`. Релиз собирает `grabdotdeck-v0.7.0.zip`, `grabdotdeck-firefox-v0.7.0.zip` и `SHA256SUMS.txt` (`files-manifest.json` лежит внутри Chrome ZIP).
+- **Chrome MV3 + Firefox Desktop/Android:** `strict_min_version: "128.0"` для `gecko` и `gecko_android`; совместимость обеспечивает `GrabDotDeckWebExt`. Релиз собирает `grabdotdeck-v0.7.1.zip`, `grabdotdeck-firefox-v0.7.1.zip` и `SHA256SUMS.txt` (`files-manifest.json` лежит внутри Chrome ZIP).
 
 ## Установка локально в Chrome / Chromium
 
@@ -59,7 +59,7 @@ grabdotdeck/
 
 ## Установка локально в Firefox Desktop / Android (128.0+)
 
-1. Скачайте `grabdotdeck-firefox-v0.7.0.zip` из релиза и распакуйте его (корень архива содержит `manifest.json`, `background.js`, `webext.js`).
+1. Скачайте `grabdotdeck-firefox-v0.7.1.zip` из релиза и распакуйте его (корень архива содержит `manifest.json`, `background.js`, `webext.js`).
 2. Desktop: `about:debugging#/runtime/this-firefox` → **Загрузить временное расширение** → выберите распакованную папку. Android: установите XPI в Firefox Nightly с `xpinstall.signatures.required = false` в `about:config`.
 3. Откройте `https://grabdot.app`, нажмите на иконку **GrabDotDeck** и выдайте права на `https://grabdot.app/*` и `https://raw.githubusercontent.com/*` через `GrabDotDeckWebExt`.
 

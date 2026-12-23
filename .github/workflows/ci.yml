@@ -57,7 +57,7 @@ jobs:
         run: |
           $dir = "$env:TEMP\grabdotdeck-ci-install"
           New-Item -ItemType Directory -Path "$dir\bin" -Force | Out-Null
-          Set-Content -Path "$dir\install-meta.json" -Value '{"app":"grabdotdeck","version":"v0.7.0"}'
+          Set-Content -Path "$dir\install-meta.json" -Value '{"app":"grabdotdeck","version":"v0.7.1"}'
           ./uninstall.ps1 -DryRun -InstallDir $dir -KeepConfig -Force -Lang en
 
       - name: Uninstall must refuse without install-meta.json

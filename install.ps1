@@ -1,6 +1,8 @@
 ﻿param(
     [string]$Repo = "jdh-lololosha/GrabDotDeck",
     [string]$Version = "",
+    [ValidateSet("chrome", "firefox")]
+    [string]$Browser = "chrome",
     [ValidateSet("", "ru", "en")]
     [string]$Lang = "",
     [string]$InstallDir = "",
@@ -60,6 +62,7 @@ function Get-Text {
         DirNotWritable    = "Нет прав на запись в папку пользователя: {0}"
         ApiCheckOk        = "Доступ к GitHub API подтверждён."
         ApiCheckFail      = "Не удалось обратиться к GitHub API ({0}). Проверьте интернет-соединение и имя репозитория."
+        ApiFallback       = "GitHub API недоступен; переход на прямой URL SHA256SUMS.txt."
         DryRunSkipNet     = "Пропуск сетевых запросов в тестовом режиме (-DryRun)."
         NoZipAsset        = "В релизе {0} не найден ZIP-архив GrabDotDeck."
         NoSumsAsset       = "В релизе {0} отсутствует SHA256SUMS.txt. Установка прервана в целях безопасности."
@@ -83,6 +86,7 @@ function Get-Text {
         DoneHint2         = "  grabdotdeck --status      Проверить состояние установки и путь к конфигам"
         DoneHint3         = "  grabdotdeck --update      Проверить и установить обновление из GitHub Releases"
         DoneHint4         = "  grabdotdeck --uninstall   Удалить GrabDotDeck (добавьте -KeepConfig, чтобы сохранить настройки)"
+        DoneHintBrowser   = "  Загрузка в браузер: chrome://extensions (или edge://extensions) -> Developer mode -> Load unpacked -> {0}"
         ConfigKept        = "Пользовательские настройки сохранены: {0}"
         ErrorPrefix       = "Ошибка: "
     }
@@ -104,6 +108,7 @@ function Get-Text {
         DirNotWritable    = "No write permission for user directory: {0}"
         ApiCheckOk        = "GitHub API is reachable."
         ApiCheckFail      = "Failed to reach GitHub API ({0}). Check your internet connection and repository name."
+        ApiFallback       = "GitHub API unavailable; falling back to direct SHA256SUMS.txt URL."
         DryRunSkipNet     = "Skipping network calls in dry-run mode (-DryRun)."
         NoZipAsset        = "No GrabDotDeck ZIP archive found in release {0}."
         NoSumsAsset       = "SHA256SUMS.txt is missing in release {0}. Aborting for security reasons."
@@ -127,6 +132,7 @@ function Get-Text {
         DoneHint2         = "  grabdotdeck --status      Check installation status and config folder"
         DoneHint3         = "  grabdotdeck --update      Check and install updates from GitHub Releases"
         DoneHint4         = "  grabdotdeck --uninstall   Uninstall GrabDotDeck (add -KeepConfig to keep settings)"
+        DoneHintBrowser   = "  Load in browser: chrome://extensions (or edge://extensions) -> Developer mode -> Load unpacked -> {0}"
         ConfigKept        = "User settings preserved: {0}"
         ErrorPrefix       = "Error: "
     }
@@ -471,7 +477,7 @@ try {
     }
 
     $apiHeaders = @{
-        "User-Agent" = "GrabDotDeck-Installer/0.7.0"
+        "User-Agent" = "GrabDotDeck-Installer/0.7.1"
         "Accept"     = "application/vnd.github+json"
     }
 
@@ -482,6 +488,22 @@ try {
     $release = $null
     $zipAsset = $null
     $sumsAsset = $null
+    $tag = if ($Version) { $Version } else { "latest" }
+    $zipPattern = if ($Browser -eq "firefox") {
+        '^grabdotdeck-firefox-v\d+\.\d+\.\d+\.zip$'
+    } else {
+        '^grabdotdeck-v\d+\.\d+\.\d+\.zip$'
+    }
+    $versionPattern = if ($Browser -eq "firefox") {
+        '^grabdotdeck-firefox-v(\d+\.\d+\.\d+)\.zip$'
+    } else {
+        '^grabdotdeck-v(\d+\.\d+\.\d+)\.zip$'
+    }
+    $releaseBase = if ($Version) {
+        "https://github.com/$Repo/releases/download/$([Uri]::EscapeDataString($Version))"
+    } else {
+        "https://github.com/$Repo/releases/latest/download"
+    }
 
     if ($DryRun) {
         Write-Info (Get-Text "DryRunSkipNet") "Yellow"
@@ -494,27 +516,47 @@ try {
 
         try {
             $release = Invoke-RestMethod -Uri $apiUrl -Headers $apiHeaders -Method Get -TimeoutSec 20
+            Write-Info (Get-Text "ApiCheckOk") "Green"
+
+            $tag = [string]$release.tag_name
+            $assets = @($release.assets)
+            $zipAsset = $assets | Where-Object { $_.name -match $zipPattern } | Select-Object -First 1
+            $sumsAsset = $assets | Where-Object { $_.name -eq "SHA256SUMS.txt" } | Select-Object -First 1
+            if (-not $zipAsset -or -not $sumsAsset) {
+                throw ((Get-Text "NoZipAsset") -f $tag)
+            }
+            Write-Info ((Get-Text "FoundRelease") -f $tag, $zipAsset.name) "Green"
         } catch {
-            throw ((Get-Text "ApiCheckFail") -f $_.Exception.Message)
+            Write-Info (Get-Text "ApiFallback") "Yellow"
+            $sumsFallback = Join-Path $env:TEMP ("grabdotdeck-sums-" + [Guid]::NewGuid().ToString("N") + ".txt")
+            try {
+                Invoke-WebRequest -Uri "$releaseBase/SHA256SUMS.txt" -OutFile $sumsFallback -Headers $apiHeaders -UseBasicParsing -TimeoutSec 30
+                $zipName = ""
+                foreach ($line in (Get-Content -LiteralPath $sumsFallback -Encoding UTF8)) {
+                    $trimmed = $line.Trim()
+                    if ($trimmed -match '^([0-9a-fA-F]{64})\s+\*?(.+)$') {
+                        $candidate = Split-Path -Leaf $Matches[2].Trim()
+                        if ($candidate -match $zipPattern) {
+                            $zipName = $candidate
+                            break
+                        }
+                    }
+                }
+                if (-not $zipName) {
+                    throw ((Get-Text "NoZipAsset") -f $tag)
+                }
+                if ($zipName -match $versionPattern) {
+                    $tag = "v" + $Matches[1]
+                }
+                $zipAsset = [pscustomobject]@{ name = $zipName; browser_download_url = "$releaseBase/$zipName" }
+                $sumsAsset = [pscustomobject]@{ browser_download_url = "$releaseBase/SHA256SUMS.txt" }
+                Write-Info ((Get-Text "FoundRelease") -f $tag, $zipName) "Green"
+            } finally {
+                if (Test-Path -LiteralPath $sumsFallback) {
+                    Remove-Item -LiteralPath $sumsFallback -Force -ErrorAction SilentlyContinue
+                }
+            }
         }
-        Write-Info (Get-Text "ApiCheckOk") "Green"
-
-        $tag = [string]$release.tag_name
-        $assets = @($release.assets)
-        $zipAsset = $assets | Where-Object { $_.name -match '^grabdotdeck.*\.zip$' } | Select-Object -First 1
-        if (-not $zipAsset) {
-            $zipAsset = $assets | Where-Object { $_.name -like "*.zip" } | Select-Object -First 1
-        }
-        if (-not $zipAsset) {
-            throw ((Get-Text "NoZipAsset") -f $tag)
-        }
-
-        $sumsAsset = $assets | Where-Object { $_.name -eq "SHA256SUMS.txt" } | Select-Object -First 1
-        if (-not $sumsAsset) {
-            throw ((Get-Text "NoSumsAsset") -f $tag)
-        }
-
-        Write-Info ((Get-Text "FoundRelease") -f $tag, $zipAsset.name) "Green"
     }
 
     # --- [3/4] Download & Verify SHA-256 ---
@@ -556,7 +598,7 @@ try {
     Write-Step ((Get-Text "Step4") -f $InstallDir)
     $binDir = Join-Path $InstallDir "bin"
     $configDir = Join-Path $InstallDir "config"
-    $finalVersion = if ($release -and $release.tag_name) { [string]$release.tag_name } elseif ($Version) { $Version } else { "dry-run" }
+    $finalVersion = if ($release -and $release.tag_name) { [string]$release.tag_name } elseif ($tag -ne "latest") { $tag } elseif ($Version) { $Version } else { "dry-run" }
 
     if ($DryRun) {
         Write-Info ((Get-Text "DryRunExtract") -f $InstallDir) "Yellow"
@@ -607,6 +649,7 @@ try {
     Write-Info (Get-Text "DoneHint2")
     Write-Info (Get-Text "DoneHint3")
     Write-Info (Get-Text "DoneHint4")
+    Write-Info ((Get-Text "DoneHintBrowser") -f $InstallDir)
     Write-Info ""
     exit 0
 } catch {

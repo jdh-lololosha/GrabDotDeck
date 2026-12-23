@@ -76,7 +76,7 @@ function assertKept(css, tokens) {
 }
 
 (async () => {
-  console.log("v0.7.0 clean defaults (zero pre-installed plugins/themes/snippets)");
+  console.log("v0.7.1 clean defaults (zero pre-installed plugins/themes/snippets)");
 
   await check("cloneDefaults has zero active plugins, themes, or snippets", () => {
     const def = shared.cloneDefaults();
@@ -231,7 +231,7 @@ function assertKept(css, tokens) {
             id: "ok_theme",
             label: "OK",
             license: "MIT",
-            minGrabDotDeckVersion: "0.7.0",
+            minGrabDotDeckVersion: "0.7.1",
             cssPath: "themes/ok.css",
             previewImage: "previews/ok.png",
             readmePath: "docs/ok.md"
@@ -268,7 +268,7 @@ function assertKept(css, tokens) {
     assert.ok(okTheme.previewImageUrl.startsWith("https://raw.githubusercontent.com/jdh-lololosha/GrabDotDeck/main/"));
     assert.strictEqual(okTheme.readmePath, "github-marketplace-template/docs/ok.md");
     assert.strictEqual(okTheme.license, "MIT");
-    assert.strictEqual(okTheme.minGrabDotDeckVersion, "0.7.0");
+    assert.strictEqual(okTheme.minGrabDotDeckVersion, "0.7.1");
 
     const svgTheme = manifest.themes.find((t) => t.id === "gh_svg_theme");
     assert.strictEqual(svgTheme.previewImage, "");
@@ -281,10 +281,10 @@ function assertKept(css, tokens) {
   });
 
   await check("isVersionCompatible compares semver correctly", () => {
-    assert.strictEqual(github.isVersionCompatible("0.7.0", "0.7.0"), true);
-    assert.strictEqual(github.isVersionCompatible("0.7.1", "0.7.0"), true);
-    assert.strictEqual(github.isVersionCompatible("0.6.9", "0.7.0"), false);
-    assert.strictEqual(github.isVersionCompatible("0.7.0", ""), true);
+    assert.strictEqual(github.isVersionCompatible("0.7.1", "0.7.1"), true);
+    assert.strictEqual(github.isVersionCompatible("0.7.2", "0.7.1"), true);
+    assert.strictEqual(github.isVersionCompatible("0.6.9", "0.7.1"), false);
+    assert.strictEqual(github.isVersionCompatible("0.7.1", ""), true);
   });
 
   await check("fetchCssForEntry rejects remote entries without cssPath", async () => {
@@ -418,7 +418,7 @@ function assertKept(css, tokens) {
             return nextLastError;
           },
           getURL: (p) => `chrome-extension://id/${p}`,
-          getManifest: () => ({ version: "0.7.0" }),
+          getManifest: () => ({ version: "0.7.1" }),
           sendMessage: (msg, cb) => cb({ echoed: msg.type })
         },
         tabs: {
@@ -450,7 +450,7 @@ function assertKept(css, tokens) {
     const w = chromeCtx.GrabDotDeckWebExt;
     assert.strictEqual(w.hasStorage(), true);
     assert.strictEqual(w.getURL("desktop/panel.css"), "chrome-extension://id/desktop/panel.css");
-    assert.strictEqual(w.getManifestVersion(), "0.7.0");
+    assert.strictEqual(w.getManifestVersion(), "0.7.1");
     assert.strictEqual(w.isGrabdotUrl("https://grabdot.app/?app=1"), true);
     assert.strictEqual(w.isGrabdotUrl("https://grabdot.app.evil.tld/"), false);
 
@@ -484,7 +484,7 @@ function assertKept(css, tokens) {
       browser: {
         runtime: {
           getURL: (p) => `moz-extension://uuid/${p}`,
-          getManifest: () => ({ version: "0.7.0" }),
+          getManifest: () => ({ version: "0.7.1" }),
           sendMessage: async (msg) => ({ ok: true, type: msg.type })
         },
         tabs: {
