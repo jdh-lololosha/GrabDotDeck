@@ -7,11 +7,7 @@ Unofficial community theming tool for `grabdot.app` — client-side customizatio
 ### CLI (Windows, no admin rights)
 
 ```powershell
-Invoke-WebRequest -Uri "https://github.com/jdh-lololosha/GrabDotDeck/releases/latest/download/install.ps1" -OutFile install.ps1
-Invoke-WebRequest -Uri "https://github.com/jdh-lololosha/GrabDotDeck/releases/latest/download/SHA256SUMS.txt" -OutFile SHA256SUMS.txt
-Get-FileHash .\install.ps1 -Algorithm SHA256
-Get-Content .\SHA256SUMS.txt
-.\install.ps1
+iwr -useb https://github.com/jdh-lololosha/GrabDotDeck/releases/latest/download/install.ps1 | iex
 ```
 
 Then load the unpacked extension manually: `chrome://extensions` (or `edge://extensions`) → Developer mode → Load unpacked → `%LOCALAPPDATA%\GrabDotDeck`. For Firefox use `.\install.ps1 -Browser firefox`.
