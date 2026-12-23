@@ -1,0 +1,7 @@
+/* GrabDotDeck Template Snippet: Мягкая рамка панелей */
+aside[data-desk-side],
+aside[data-desk-panel],
+div[data-desk-wall],
+div[data-desk-bar] {
+  box-shadow: 0 0 0 1px rgb(var(--hot-rgb, 240 185 141) / 0.18), 0 18px 42px -28px rgb(var(--sh-rgb, 16 8 5) / 0.72) !important;
+}

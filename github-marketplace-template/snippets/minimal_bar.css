@@ -1,0 +1,6 @@
+/* GrabDotDeck Template Snippet: Тонкая панель плеера */
+div[data-desk-bar] {
+  min-height: var(--grabdotdeck-bar-height, 74px) !important;
+  height: var(--grabdotdeck-bar-height, 74px) !important;
+  border-radius: var(--grabdotdeck-bar-radius, 14px) !important;
+}

@@ -1,0 +1,38 @@
+# Local-only proprietary & optional desktop files (NEVER commit)
+grab-desktop/
+public/assets/aistudio/
+grab-ui-dump/
+
+# Build artifacts & release archives
+dist/
+*.zip
+*.zip.tmp
+SHA256SUMS.txt
+
+# Node & logs
+node_modules/
+npm-debug.log*
+yarn-error.log*
+*.log
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# AI Studio internal workspace metadata
+.aistudio/
+.opencode/
+
+# Graphify local graph/cache
+graphify-out/

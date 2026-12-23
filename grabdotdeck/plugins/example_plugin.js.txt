@@ -1,0 +1,34 @@
+// Шаблон нового безопасного клиентского плагина для GrabDotDeck.
+// Чтобы подключить:
+// 1. Скопируйте файл как plugins/my_plugin.js
+// 2. Добавьте "plugins/my_plugin.js" в content_scripts.js в manifest.json перед "content.js"
+// 3. При желании добавьте его настройки в shared/defaults.js и переключатель в popup.html/popup.js
+
+(() => {
+  "use strict";
+
+  const myPlugin = {
+    id: "example_plugin",
+    name: "Пример плагина",
+    description: "Короткое описание безобидной клиентской фичи.",
+    enabled: false,
+
+    update(pluginSettings, ctx) {
+      // Вызывается при изменении настроек, пока плагин активен.
+    },
+
+    start(ctx) {
+      // Запустите наблюдатели, повесьте безопасные слушатели, добавьте атрибут на document.documentElement.
+      document.documentElement.setAttribute("data-grabdotdeck-example", "1");
+    },
+
+    stop(ctx) {
+      // Обязательно полностью откатите все изменения в DOM при выключении.
+      document.documentElement.removeAttribute("data-grabdotdeck-example");
+    }
+  };
+
+  if (globalThis.GrabDotDeckPlugins) {
+    globalThis.GrabDotDeckPlugins.register(myPlugin);
+  }
+})();

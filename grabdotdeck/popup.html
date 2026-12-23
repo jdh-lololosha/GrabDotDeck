@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GrabDotDeck</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">G</span>
+          <div class="brand-copy">
+            <h1 class="brand-name">GrabDotDeck <span class="ver">v0.7.0</span></h1>
+            <p class="brand-sub">grabdot.app · чистый старт · Respect Guard</p>
+          </div>
+        </div>
+
+        <label class="switch" title="Включить или выключить GrabDotDeck">
+          <input id="master-toggle" type="checkbox" />
+          <span class="switch-track"></span>
+        </label>
+      </header>
+
+      <div id="controls-body" class="controls-body">
+        <section id="permission-card" class="card permission-card" hidden>
+          <p class="hint">
+            Для загрузки каталогов и превью из GitHub разрешите доступ к <code>raw.githubusercontent.com</code>.
+          </p>
+          <button id="grant-github-btn" type="button" class="btn btn-primary market-cta">
+            Разрешить доступ к GitHub
+          </button>
+        </section>
+
+        <button id="open-market-btn" type="button" class="btn btn-primary market-cta">
+          Открыть GrabDotDeck Market на grabdot.app
+        </button>
+        <p id="market-hint" class="hint" hidden></p>
+
+        <section class="card">
+          <div class="section-head">
+            <label for="theme-select" class="section-title">Установленная тема</label>
+            <span id="snippets-count" class="counter">0 сниппетов</span>
+          </div>
+          <select id="theme-select" class="select"></select>
+          <p id="theme-description" class="hint"></p>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <label for="custom-css" class="section-title">Пользовательский CSS</label>
+            <button id="clear-css-btn" type="button" class="link-btn">Очистить</button>
+          </div>
+          <textarea
+            id="custom-css"
+            class="css-editor"
+            rows="4"
+            spellcheck="false"
+            placeholder="/* Применяется сразу через Policy Guard */&#10;main { line-height: 1.5; }"
+          ></textarea>
+          <div class="editor-meta">
+            <span class="hint">Проверяется Policy Guard локально</span>
+            <span id="css-count" class="counter">0</span>
+          </div>
+          <p id="policy-warning" class="policy-warning" hidden role="status"></p>
+        </section>
+
+        <section class="card">
+          <div class="section-head plugin-head">
+            <div>
+              <h2 class="section-title">Lyrics Safety (opt-in)</h2>
+              <p class="hint">Локальная подсветка слов в тексте песни</p>
+            </div>
+            <label class="switch switch-sm" title="Включить плагин Lyrics Safety">
+              <input id="plugin-lyrics-toggle" type="checkbox" />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+
+          <div id="lyrics-subcontrols" class="subcontrols">
+            <label class="option-row">
+              <span class="option-label">
+                <span class="dot dot-profanity" aria-hidden="true"></span>
+                <span>
+                  <span class="option-name">Подсвечивать мат</span>
+                  <span class="option-desc">Для детских и семейных каналов</span>
+                </span>
+              </span>
+              <span class="switch switch-sm">
+                <input id="toggle-profanity" type="checkbox" />
+                <span class="switch-track"></span>
+              </span>
+            </label>
+
+            <label class="option-row">
+              <span class="option-label">
+                <span class="dot dot-tos" aria-hidden="true"></span>
+                <span>
+                  <span class="option-name">Подсвечивать запретки Twitch (ToS)</span>
+                  <span class="option-desc">Предупреждение для стримов</span>
+                </span>
+              </span>
+              <span class="switch switch-sm">
+                <input id="toggle-tos" type="checkbox" />
+                <span class="switch-track"></span>
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <section class="actions-row" aria-label="Управление настройками">
+          <button id="export-btn" type="button" class="btn">Экспорт JSON</button>
+          <button id="import-btn" type="button" class="btn">Импорт JSON</button>
+          <button id="reset-btn" type="button" class="btn btn-danger">Сбросить всё</button>
+          <input
+            id="import-file"
+            type="file"
+            accept="application/json,.json"
+            hidden
+          />
+        </section>
+      </div>
+
+      <footer class="footer">
+        <span id="status-text" class="status-text" role="status" aria-live="polite">
+          Только локально · без телеметрии
+        </span>
+      </footer>
+    </main>
+
+    <script src="shared/webext.js"></script>
+    <script src="shared/policy_guard.js"></script>
+    <script src="shared/defaults.js"></script>
+    <script src="themes/presets.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

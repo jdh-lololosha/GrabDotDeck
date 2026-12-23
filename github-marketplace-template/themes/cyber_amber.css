@@ -1,0 +1,36 @@
+/* GrabDotDeck Template Theme: Кибер-янтарь */
+html[data-grabdotdeck-enabled][data-theme][data-room],
+html[data-grabdotdeck-enabled][data-theme],
+html[data-grabdotdeck-enabled][data-room],
+html[data-theme][data-room],
+html[data-theme],
+html[data-room],
+html {
+  --color-pink: #0e0c0a !important;
+  --color-pink-lo: #090806 !important;
+  --pink-rgb: 14 12 10 !important;
+  --f-night: #0e0c0a !important;
+  --f-night-rgb: 14 12 10 !important;
+  --f-d: 14 12 10 !important;
+  --sh-rgb: 6 4 2 !important;
+  --color-milk: #1b1713 !important;
+  --milk-rgb: 27 23 19 !important;
+  --f-sheet: #1b1713 !important;
+  --color-echo: #332a21 !important;
+  --echo-rgb: 51 42 33 !important;
+  --color-ink: #f8ecd8 !important;
+  --ink-rgb: 248 236 216 !important;
+  --f-l: 248 236 216 !important;
+  --color-hot: var(--grabdotdeck-accent-color, #f59e0b) !important;
+  --hot-rgb: 245 158 11 !important;
+  --hot-hi: #fbbf24 !important;
+  --hot-lo: #d97706 !important;
+  --color-snow: #241404 !important;
+  --rm-page: #0e0c0a !important;
+  --rm-page-rgb: 14 12 10 !important;
+  --rm-bar: #28211b !important;
+  --rm-bar-rgb: 40 33 27 !important;
+  --rm-bar-fg: #f8ecd8 !important;
+  --rm-hot-fg: #241404 !important;
+  --room: radial-gradient(120% 45% at 50% -12%, rgb(245 158 11 / 0.1), rgb(245 158 11 / 0) 60%), #0e0c0a !important;
+}

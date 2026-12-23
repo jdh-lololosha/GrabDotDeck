@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "GrabDotDeck",
+  "version": "0.7.0",
+  "description": "Неофициальное открытое расширение кастомизации и безопасных клиентских плагинов для grabdot.app (Unofficial community theming tool for grabdot.app; CSS-only Market, Respect Guard).",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://grabdot.app/*",
+    "https://raw.githubusercontent.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "GrabDotDeck — настройки и Market",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://grabdot.app/*"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "js": [
+        "shared/webext.js",
+        "shared/policy_guard.js",
+        "shared/defaults.js",
+        "themes/presets.js",
+        "marketplace/catalog.js",
+        "marketplace/github_client.js",
+        "plugins/registry.js",
+        "plugins/lyrics_safety.js",
+        "plugins/style_plugins.js",
+        "desktop/ui_snapshot.js",
+        "desktop/panel.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "data/profanity_ru.json",
+        "data/tos_ru.json",
+        "desktop/panel.css"
+      ],
+      "matches": [
+        "https://grabdot.app/*"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; img-src 'self' https://raw.githubusercontent.com data:; connect-src https://raw.githubusercontent.com;"
+  }
+}

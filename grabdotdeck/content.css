@@ -1,0 +1,95 @@
+/* Base GrabDotDeck styling for safe Lyrics Safety highlights */
+::highlight(grabdotdeck-lyrics-warn) {
+  background-color: rgba(245, 158, 11, 0.92);
+  color: #140b00;
+  -webkit-text-fill-color: #140b00;
+  text-decoration: underline solid #78350f 2px;
+}
+
+::highlight(grabdotdeck-lyrics-tos) {
+  background-color: rgba(239, 68, 68, 0.94);
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+  text-decoration: underline solid #fef2f2 2px;
+}
+
+mark[data-grabdotdeck-lyric-mark],
+mark.grabdotdeck-mark {
+  opacity: 1 !important;
+  border-radius: 4px;
+  padding: 0 3px;
+  margin: 0 -1px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: help;
+  transition: filter 120ms ease;
+}
+
+mark[data-grabdotdeck-lyric-mark]:hover,
+mark.grabdotdeck-mark:hover {
+  filter: brightness(1.08);
+}
+
+/* Ненормативная лексика (для детских каналов) */
+mark.grabdotdeck-mark-profanity {
+  background-color: rgba(245, 158, 11, 0.92) !important;
+  color: #140b00 !important;
+  -webkit-text-fill-color: #140b00 !important;
+  border-bottom: 2px solid #78350f;
+}
+
+/* Потенциальные запретки Twitch / ToS */
+mark.grabdotdeck-mark-tos {
+  background-color: rgba(239, 68, 68, 0.94) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-bottom: 2px solid #fef2f2;
+}
+
+/* Совпадение сразу в обоих словарях */
+mark.grabdotdeck-mark-both {
+  background: linear-gradient(
+    90deg,
+    rgba(245, 158, 11, 0.95) 0%,
+    rgba(239, 68, 68, 0.96) 100%
+  ) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-bottom: 2px solid #fef2f2;
+}
+
+/* Неразрушающая подсветка токенов [data-t] в синхронизированной лирике */
+[data-grabdotdeck-lyric-state] {
+  opacity: 1 !important;
+  border-radius: 5px !important;
+  padding: 0 3px !important;
+  font-weight: 700 !important;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+[data-grabdotdeck-lyric-state="warn"] {
+  background-color: rgba(245, 158, 11, 0.94) !important;
+  color: #140b00 !important;
+  -webkit-text-fill-color: #140b00 !important;
+  box-shadow: 0 0 0 1px rgba(120, 53, 15, 0.7), 0 1px 4px rgba(0, 0, 0, 0.35) !important;
+}
+
+[data-grabdotdeck-lyric-state="tos"] {
+  background-color: rgba(239, 68, 68, 0.96) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  box-shadow: 0 0 0 1px rgba(254, 226, 226, 0.75), 0 1px 4px rgba(0, 0, 0, 0.4) !important;
+}
+
+[data-grabdotdeck-lyric-state="both"] {
+  background: linear-gradient(
+    90deg,
+    rgba(245, 158, 11, 0.96) 0%,
+    rgba(239, 68, 68, 0.98) 100%
+  ) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  box-shadow: 0 0 0 1px rgba(254, 243, 199, 0.8), 0 1px 5px rgba(0, 0, 0, 0.45) !important;
+}
+

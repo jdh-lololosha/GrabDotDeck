@@ -1,0 +1,36 @@
+/* GrabDotDeck Template Theme: Океанское стекло */
+html[data-grabdotdeck-enabled][data-theme][data-room],
+html[data-grabdotdeck-enabled][data-theme],
+html[data-grabdotdeck-enabled][data-room],
+html[data-theme][data-room],
+html[data-theme],
+html[data-room],
+html {
+  --color-pink: #07131a !important;
+  --color-pink-lo: #040c11 !important;
+  --pink-rgb: 7 19 26 !important;
+  --f-night: #07131a !important;
+  --f-night-rgb: 7 19 26 !important;
+  --f-d: 7 19 26 !important;
+  --sh-rgb: 2 8 12 !important;
+  --color-milk: #0f222d !important;
+  --milk-rgb: 15 34 45 !important;
+  --f-sheet: #0f222d !important;
+  --color-echo: #1d3c4d !important;
+  --echo-rgb: 29 60 77 !important;
+  --color-ink: #e0f2fe !important;
+  --ink-rgb: 224 242 254 !important;
+  --f-l: 224 242 254 !important;
+  --color-hot: #38bdf8 !important;
+  --hot-rgb: 56 189 248 !important;
+  --hot-hi: #7dd3fc !important;
+  --hot-lo: #0284c7 !important;
+  --color-snow: #041d2b !important;
+  --rm-page: #07131a !important;
+  --rm-page-rgb: 7 19 26 !important;
+  --rm-bar: #152e3c !important;
+  --rm-bar-rgb: 21 46 60 !important;
+  --rm-bar-fg: #e0f2fe !important;
+  --rm-hot-fg: #041d2b !important;
+  --room: radial-gradient(120% 45% at 50% -12%, rgb(56 189 248 / 0.11), rgb(56 189 248 / 0) 60%), #07131a !important;
+}

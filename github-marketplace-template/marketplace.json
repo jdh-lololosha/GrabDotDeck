@@ -1,0 +1,107 @@
+{
+  "name": "GrabDotDeck Community Marketplace",
+  "description": "Официальный шаблон репозитория тем и CSS-сниппетов для GrabDotDeck Market v0.7.0 (CSS-only, Respect Guard).",
+  "themes": [
+    {
+      "id": "cyber_amber",
+      "label": "Кибер-янтарь",
+      "author": "GrabDotDeck Template",
+      "version": "1.1.0",
+      "minGrabDotDeckVersion": "0.7.0",
+      "license": "MIT",
+      "description": "Тёмный графит с тёплым янтарно-золотым акцентом для ночных стримов и долгой работы. Не затрагивает функциональность и элементы Grab+.",
+      "swatches": ["#0e0c0a", "#1b1713", "#f59e0b"],
+      "tags": ["тёмная", "янтарь", "стримы"],
+      "cssPath": "themes/cyber_amber.css",
+      "previewImage": "previews/cyber_amber.png",
+      "readmePath": "docs/cyber_amber.md",
+      "settingsSchema": [
+        {
+          "key": "accentColor",
+          "varName": "--grabdotdeck-accent-color",
+          "label": "Цвет акцента",
+          "type": "color",
+          "default": "#f59e0b"
+        }
+      ]
+    },
+    {
+      "id": "ocean_glass",
+      "label": "Океанское стекло",
+      "author": "GrabDotDeck Template",
+      "version": "1.1.0",
+      "minGrabDotDeckVersion": "0.7.0",
+      "license": "MIT",
+      "description": "Глубокий сине-бирюзовый фон с чистым неоново-голубым акцентом. Поддерживает читаемые контрастные подложки для текста песни.",
+      "swatches": ["#07131a", "#0f222d", "#38bdf8"],
+      "tags": ["синяя", "чистая", "контраст"],
+      "cssPath": "themes/ocean_glass.css",
+      "previewImage": "previews/ocean_glass.png"
+    }
+  ],
+  "snippets": [
+    {
+      "id": "minimal_bar",
+      "name": "Тонкая панель плеера",
+      "author": "GrabDotDeck Template",
+      "version": "1.1.0",
+      "minGrabDotDeckVersion": "0.7.0",
+      "license": "MIT",
+      "description": "Делает нижнюю полосу плеера (div[data-desk-bar]) компактнее и аккуратнее, освобождая больше места для списка треков.",
+      "tags": ["плеер", "компактно"],
+      "cssPath": "snippets/minimal_bar.css",
+      "previewImage": "previews/minimal_bar.png",
+      "settingsSchema": [
+        {
+          "key": "barHeight",
+          "varName": "--grabdotdeck-bar-height",
+          "label": "Высота плеера",
+          "type": "range",
+          "min": 58,
+          "max": 96,
+          "step": 2,
+          "unit": "px",
+          "default": 74
+        },
+        {
+          "key": "barRadius",
+          "varName": "--grabdotdeck-bar-radius",
+          "label": "Скругление углов",
+          "type": "range",
+          "min": 0,
+          "max": 24,
+          "step": 2,
+          "unit": "px",
+          "default": 14
+        }
+      ]
+    },
+    {
+      "id": "soft_glow",
+      "name": "Мягкая рамка панелей",
+      "author": "GrabDotDeck Template",
+      "version": "1.1.0",
+      "minGrabDotDeckVersion": "0.7.0",
+      "license": "MIT",
+      "description": "Добавляет едва заметную акцентную обводку панелям grab. под текущую выбранную тему без снижения производительности.",
+      "tags": ["стиль", "акцент"],
+      "cssPath": "snippets/soft_glow.css",
+      "previewImage": "previews/soft_glow.png"
+    }
+  ],
+  "dictionaries": [
+    {
+      "id": "ru_twitch_safe",
+      "name": "RU Twitch Safe (пример)",
+      "author": "GrabDotDeck Template",
+      "version": "1.0.0",
+      "minGrabDotDeckVersion": "0.7.0",
+      "license": "MIT",
+      "category": "tos",
+      "matchMode": "word",
+      "description": "Пример обновляемого JSON-словаря для Lyrics Safety (только безопасный массив words[], без JS).",
+      "tags": ["словарь", "twitch", "tos"],
+      "jsonPath": "dictionaries/ru-twitch-safe.json"
+    }
+  ]
+}
