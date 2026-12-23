@@ -1,4 +1,4 @@
-"use strict";
+﻿"use strict";
 
 const assert = require("assert");
 const fs = require("fs");
@@ -214,7 +214,7 @@ for (const file of walkJs(extDir)) {
 }
 
 const panelCode = fs.readFileSync(path.join(extDir, "desktop", "panel.js"), "utf8");
-assert(!panelCode.includes("Плагины (opt-in)"), "Separate 'Плагины (opt-in)' tab must be removed from desktop/panel.js");
+assert(!panelCode.includes("РџР»Р°РіРёРЅС‹ (opt-in)"), "Separate 'РџР»Р°РіРёРЅС‹ (opt-in)' tab must be removed from desktop/panel.js");
 assert(!panelCode.includes("renderPluginsTab"), "renderPluginsTab must be removed from desktop/panel.js");
 assert(panelCode.includes("getDemoCatalog"), "desktop/panel.js must integrate getDemoCatalog() fallback");
 assert(
@@ -248,8 +248,13 @@ const forbiddenPs = [
 
 for (const rel of psFiles) {
   const raw = fs.readFileSync(path.join(root, rel));
-  assert(raw[0] === 0xef && raw[1] === 0xbb && raw[2] === 0xbf, `${rel}: missing UTF-8 BOM`);
-  const text = raw.slice(3).toString("utf8");
+  const hasBom = raw[0] === 0xef && raw[1] === 0xbb && raw[2] === 0xbf;
+  if (rel === "install.ps1") {
+    assert(!hasBom, `${rel}: must NOT have UTF-8 BOM so iwr | iex works`);
+  } else {
+    assert(hasBom, `${rel}: missing UTF-8 BOM`);
+  }
+  const text = (hasBom ? raw.slice(3) : raw).toString("utf8");
   assert(!text.replace(/\r\n/g, "").includes("\n"), `${rel}: non-CRLF line ending found`);
 
   const lines = text.split(/\r\n/);
